@@ -5,26 +5,31 @@
 
 #include <iostream>
 #include <fstream>
-using namespace std;
+#include <string>
 #include <random>
 #include <algorithm>
 #include <cmath>
 #include <iostream>
 #include <utility>
 
-#include "Player.hpp"
-#include "NumberDie.hpp"
+#include "Space.hpp"
 
-class ExitSpace {
+class ExitSpace : public Space {
     public:
-// Defined Constructor that is used to set a random number as the target that the user needs to roll to escape the space
-        ExitSpace(int target);
+        // Defined Constructor that is used to set a random number as the target that the user needs to roll to escape the space and also stores the position of the space
+        ExitSpace(int pos) : Space(pos) {
+                target = ((rand() % 6) + 1);
+        }
 
-// This function is used in the constructor to set the random number as the new target
-        void setTarget(int randomNumber);
+        // This function is used by having the player roll a specific random number to move off of the current space
+        // This function overrides the pure virtual function in the Space class
+        void activate(Player& player, NumberDie* die, OperationDie* opDie, Board& board) override;
 
-// This function is used by having the player roll a specific random number (that changes every turn) to move off of the current space
-        void activate(Player&, NumberDie&);
+        // Overrides the pure virtual function to change the name of the space to Exit Space
+        std::string name() const override {return "Exit Space"; };
+
+        // This space blocks the player's normal roll/move at the start of their turn and requires the space's own activation to allow leaving.
+        bool blocksBeforeMove() const override { return true; }
 
     private:
         int target; //This is where the target number is stored

@@ -5,7 +5,6 @@
 
 #include <iostream>
 #include <fstream>
-using namespace std;
 #include <random>
 #include <algorithm>
 #include <cmath>

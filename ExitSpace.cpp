@@ -11,30 +11,21 @@ using namespace std;
 #include <iostream>
 #include <utility>
 
+#include "Space.hpp"
 #include "Player.hpp"
 #include "NumberDie.hpp"
-// Defined Constructor that is used to set a random number as the target that the user needs to roll to escape the space
-ExitSpace::ExitSpace(int target)
-    {   
-        random_device rd; // seed source
-        mt19937 gen(rd()); // Mersenne Twister engine
-        uniform_int_distribution<> dist(1, 6);
-        int randomNumber = dist(gen);
-        target = randomNumber;
-        setTarget(randomNumber);
-        cout << "The number you need to roll to escape this space is " << target << endl;
-    };
+#include "OperationDie.hpp"
+#include "Board.hpp"
 
-// This function is used in the constructor to set the random number as the new target (replaces -1)
-void ExitSpace::setTarget(int randomNumber) {
-    target = randomNumber;
-}
-
-// This function is used by having the player roll a specific random number (that changes every turn) to move off of the current space
-void ExitSpace::activate(Player& player, NumberDie& die) {           
+// This function is used by having the player roll a specific random number to move off of the current space
+// This function overrides the pure virtual function in the Space class
+void ExitSpace::activate(Player &player, NumberDie *die, OperationDie *opDie, Board &board) {           
+    (void)opDie;
+    (void)board;
     int currRoll;
     bool escape;                           // This boolean decdes if the user has escaped the space or not (in this case, got the target number)
-    currRoll = player.rollNumberDie(die);  // The player rolls the dice and currRoll is equal to that number (1-6)
+    cout << "You need to roll a " << target << " to escape this space" << endl;
+    currRoll = player.rollNumberDie(*die);  // The player rolls the dice and currRoll is equal to that number (1-6)
     if (currRoll == target) {              // If the currRoll is the target number then the player moves off the Odd space       
         player.move(currRoll);
         cout << "You rolled the target number and have moved: " << currRoll << endl;

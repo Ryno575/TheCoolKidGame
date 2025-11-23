@@ -14,7 +14,7 @@ class Token {
         Token(char symbol);
 
 // display -> returns the character symbol
-        char display();
+        char display() const;
     private:
         char symbol; // This is where the character symbol is stored
 };

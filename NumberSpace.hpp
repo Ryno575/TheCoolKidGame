@@ -5,25 +5,28 @@
 
 #include <iostream>
 #include <fstream>
-using namespace std;
+#include <string>
 #include <random>
 #include <algorithm>
 #include <cmath>
 #include <iostream>
 #include <utility>
 
-#include "Player.hpp"
-#include "NumberDie.hpp"
+#include "Space.hpp"
 
-class NumberSpace {
+class NumberSpace : public Space {
     public:
-// Defined Constructor that is used to set a random number as the target that the user uses to either go forwards or backwards this many spaces
-        NumberSpace(int moveSpaces);
-// This function is used in the constructor to set the random number as the new moveSpaces (replaces (-1))
-        void setMoveSpaces(int randomNumber);
+        // Defined Constructor that is used to set a random number as the target that the user uses to either go forwards or backwards this many spaces and also stores the position of the space
+        NumberSpace(int pos) : Space(pos) {
+                moveSpaces = ((rand() % 6) + 1);
+        };
 
-// This function is used for the player to roll either a '+' or '-' and then they will go forward or backward a random set amount of spaces
-        void activate(Player&, OperationDie&);
+        // This function is used for the player to roll either a '+' or '-' and then they will go forward or backward a random set amount of spaces
+        // This function overrides the pure virtual function in the Space class
+        void activate(Player& player, NumberDie* die, OperationDie* opDie, Board& board) override;
+
+        // Overrides the pure virtual function to change the name of the space to Number Space
+        std::string name() const override {return "Number Space"; };
     private:
         int moveSpaces; // This is where the number that decides how far the user goes forward or backward is store
 };

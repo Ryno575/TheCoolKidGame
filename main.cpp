@@ -2,8 +2,8 @@
 // 11/11/25
 
 #include <iostream>
+#include "Board.hpp"
 #include "Game.hpp"
-
 using namespace std;
 
 int main()
@@ -44,28 +44,16 @@ int main()
     game.start();
     cout << "Are you ready to start the Cool Kid Game?? (Enter any character to begin)" << endl;
     cin >> ready; // Whenever the user inputs ANYTHING the game begins!
+    string _pauseLine;
+    std::getline(std::cin, _pauseLine);
 
-    // Begins the primary game loop, can only be exited once someone wins
+    // Main game loop — call takeTurn() then check once for a winner
     while (true) {
-        game.takeTurn();  // Allows Player 1 to take their turn
-        if (game.checkWinner() == true) { // If Player 1 reaches the "Finish" during this turn, they win and the loop ends
-            break;;
-        }
-
-        // If Player 1 does not win during their turn -> Player 2 does their turn
-        else {                 
-            game.switchPlayer();  // Switches currentPlayer from Player 1 to Player 2
-            game.takeTurn();      // Allows Player 2 to take their turn
-            if (game.checkWinner() == true) { // If Player 2 reaches the "Finish" during this turn, they win and the loop ends
-                break;
-            }
-            
-            // If Player 2 does not win during their turn -> Loops back to Player 1 taking their turn 
-            else {               
-                game.switchPlayer(); // Switch currentPlayer from Player 2 to Player 1
-            }
-        }
-    };
+        game.takeTurn();
+        if (game.checkWinner()) break;
+        std::cout << "Press Enter to continue..."; // Pauses the game until the user presses Enter
+        std::getline(std::cin, _pauseLine); //
+    }
 
     // END GAME RESULTS (only happens when one of the players reaches the end of the game)
     // Returns each player's name and their final position on the board
@@ -75,6 +63,6 @@ int main()
     cout << "Spaces to end: " << (35 - player1.getPosition()) << endl;
     cout << player2.getName() << ": Space " << player2.getPosition() << endl;
     cout << "Spaces to end: " << (35 - player2.getPosition()) << endl;
-    
+  
     return 0;
 }

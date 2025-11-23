@@ -11,16 +11,17 @@ using namespace std;
 #include <iostream>
 #include <utility>
 
+#include "Space.hpp"
 #include "Player.hpp"
-#include "NumberDie.hpp"
-
-// Defined Constructor that takes the current user's distance to the "Finish" space and returns to the user that distance
-ShortcutSpace::ShortcutSpace(int spacesToEnd)
-    : spacesToEnd{spacesToEnd} 
-    {cout << "You are " << spacesToEnd << " spaces to the 'Finish' space" << endl;};
 
 // This function is used to move the player a random number anywhere between (3 - (spacesToEnd - 1)) [unless the end is < 3 where they will automatically be pushed to the end] spaces forward
-void ShortcutSpace::activate(Player& player) {
+// This function overrides the pure virtual function in the Space class
+void ShortcutSpace::activate(Player& player, NumberDie* die, OperationDie* opDie, Board& board) {
+    (void)die;
+    (void)opDie;
+    (void)board;
+
+    std::cout << "You are " << spacesToEnd << " spaces from the end!" << endl;
     // If the distance to the end is more than 3 then they move anywhere between 3 and (spacesToEnd - 1) spaces forward
     if (spacesToEnd > 3) {
         random_device rd; // seed source

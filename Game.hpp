@@ -5,7 +5,6 @@
 
 #include <iostream>
 #include <fstream>
-using namespace std;
 #include <random>
 #include <algorithm>
 #include <cmath>
@@ -16,7 +15,8 @@ using namespace std;
 #include "OperationDie.hpp"
 #include "Player.hpp"
 #include "Board.hpp"
-#include "EvenOddSpace.hpp"
+#include "EvenSpace.hpp"
+#include "OddSpace.hpp"
 #include "NumberSpace.hpp"
 #include "ExitSpace.hpp"
 #include "ShortcutSpace.hpp"
@@ -26,7 +26,7 @@ class Game {
     public:
 // Constructs the game with the predefined board, player1, player2, 2 NumberDies and OperationDie
 // Also predefines the winner to be false and the currentPlayer to be Player 1 and the currentPlayerIndex with 0 (Player1 = 0, Player2 = 1)
-        Game(Board& board, Player& player1, Player& player2, NumberDie die1, NumberDie die2, OperationDie OpDie);
+        Game(Board& board, Player& player1, Player& player2, NumberDie& die1, NumberDie& die2, OperationDie& OpDie);
 
 // Starts the game and explains to the user what the Cool Kid Game is
         void start();
@@ -41,11 +41,11 @@ class Game {
         void switchPlayer();
 
     private:
-        Board& board;    // This is where the board is stored
-        Player& player1; // This is where Player 1 is stored
-        Player& player2; // This is where Player 2 is stored
-        NumberDie& die1; // This is where NumberDie 1 is stored
-        NumberDie& die2; // This is where NumberDie 2 is stored
+        Board& board;        // This is where the board is stored
+        Player& player1;     // This is where Player 1 is stored
+        Player& player2;     // This is where Player 2 is stored
+        NumberDie& die1;     // This is where NumberDie 1 is stored
+        NumberDie& die2;     // This is where NumberDie 2 is stored
         OperationDie& OpDie; // This is where the OperationDie is stored
         int currPlayerIndex; // This decides if it is Player1's turn or Player2's turn
 

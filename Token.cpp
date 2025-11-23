@@ -22,6 +22,6 @@ Token::Token(char symbol)
     {};
 
 // display -> returns the character symbol
-char Token::display() {
+char Token::display() const {
     return symbol;
 }
